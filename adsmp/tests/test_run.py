@@ -633,6 +633,28 @@ class TestSitemapCommandLine(unittest.TestCase):
             # Verify return value
             self.assertEqual(task_id, 'test-cleanup-task-123')
 
+
+class TestDeleteCommand(unittest.TestCase):
+
+    def test_delete_queues_each_bibcode(self):
+        import runpy
+        import tempfile
+        run_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../run.py'))
+        with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
+            f.write('2023ApJ...123..456A\n\n2023ApJ...123..457B\n')
+            filename = f.name
+        try:
+            with patch('sys.argv', ['run.py', '--delete', '-n', filename]), \
+                 patch('adsmp.tasks.task_delete_documents') as mock_task, \
+                 patch('sys.stdout', new_callable=io.StringIO):
+                runpy.run_path(run_path, run_name='__main__')
+            self.assertEqual(mock_task.delay.call_count, 2)
+            mock_task.delay.assert_any_call('2023ApJ...123..456A')
+            mock_task.delay.assert_any_call('2023ApJ...123..457B')
+            mock_task.assert_not_called()
+        finally:
+            os.remove(filename)
+
 if __name__ == "__main__":
     unittest.main()
 

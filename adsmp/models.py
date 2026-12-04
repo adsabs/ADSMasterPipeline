@@ -166,7 +166,7 @@ class SitemapInfo(Base):
     __tablename__ = 'sitemap'
 
     id = Column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True, autoincrement=True) #bigint
-    record_id = Column(BigInteger, ForeignKey('records.id'), nullable=False) 
+    record_id = Column(BigInteger, ForeignKey('records.id'), nullable=False, index=True)
     bibcode = Column(String(255), nullable=False, index=True, unique=True)  # Index for bibcode lookups
     scix_id = Column(String(255), nullable=True)
     bib_data_updated = Column(UTCDateTime, default=None)

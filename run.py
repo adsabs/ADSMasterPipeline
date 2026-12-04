@@ -894,7 +894,7 @@ if __name__ == '__main__':
                 for line in f:
                     bibcode = line.strip()
                     if bibcode:
-                        tasks.task_delete_documents(bibcode)
+                        tasks.task_delete_documents.delay(bibcode)
         else:
             print('please provide a file of bibcodes to delete via -n')
 
