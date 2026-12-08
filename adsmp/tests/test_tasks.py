@@ -3225,45 +3225,22 @@ class TestSitemapWorkflow(unittest.TestCase):
                 "SciX robots.txt should contain correct sitemap URL",
             )
 
-            # Verify we have the expected user agents (robots.txt contains intentional duplicates for different agents)
-            self.assertIn(
-                "User-agent: Googlebot",
-                ads_robots_content,
-                "Should have Googlebot directives",
-            )
-            self.assertIn(
-                "User-agent: msnbot",
-                ads_robots_content,
-                "Should have msnbot directives",
-            )
-            self.assertIn(
-                "User-agent: Slurp", ads_robots_content, "Should have Slurp directives"
-            )
-            self.assertIn(
-                "User-agent: *",
-                ads_robots_content,
-                "Should have wildcard user-agent directives",
-            )
-
-            # Same for SciX
-            self.assertIn(
-                "User-agent: Googlebot",
-                scix_robots_content,
-                "Should have Googlebot directives",
-            )
-            self.assertIn(
-                "User-agent: msnbot",
-                scix_robots_content,
-                "Should have msnbot directives",
-            )
-            self.assertIn(
-                "User-agent: Slurp", scix_robots_content, "Should have Slurp directives"
-            )
-            self.assertIn(
-                "User-agent: *",
-                scix_robots_content,
-                "Should have wildcard user-agent directives",
-            )
+            for content in (ads_robots_content, scix_robots_content):
+                self.assertIn(
+                    "Disallow: /link_gateway/\nAllow: /link_gateway/*/ADS_PDF\n",
+                    content,
+                    "Should allow ADS_PDF links inside the blocked link_gateway path",
+                )
+                self.assertIn(
+                    "User-agent: GPTBot\nDisallow: /\n",
+                    content,
+                    "Should block AI training crawlers",
+                )
+                self.assertNotIn(
+                    "Disallow: /abs/\n",
+                    content,
+                    "Should not block abstract pages for all bots",
+                )
 
     def test_task_update_sitemap_index_generation(self):
         """Test comprehensive sitemap index generation with actual files and database records"""
