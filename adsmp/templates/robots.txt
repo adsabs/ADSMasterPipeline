@@ -1,128 +1,207 @@
 Sitemap: {sitemap_url}/sitemap_index.xml
 
-# Google
-# http://www.google.com/bot.html
-User-agent: Googlebot
-Disallow: /v1/
-Disallow: /resources
-Disallow: /core
-Disallow: /tugboat
-Disallow: /link_gateway/
-Disallow: /search/
-Disallow: /execute-query/
-Disallow: /status
-Disallow: /cgi-bin/
+# User-triggered AI agents are allowed: they fetch a page only when a person
+# asks an AI assistant about it. They are not named below, so the
+# "User-agent: *" rules apply to them.
+#   ChatGPT-User          (OpenAI)
+#   Claude-User           (Anthropic)
+#   Perplexity-User       (Perplexity)
+#   MistralAI-User        (Mistral)
+#   Meta-ExternalFetcher  (Meta)
+# AI training crawlers are blocked by name at the end of this file.
 
-Allow: /help/
-Allow: /about/
-Allow: /blog/
-Allow: /abs/
-Allow: /full/
-
-Disallow: /abs/*/coreads
-Disallow: /abs/*/similar
-Disallow: /abs/*/toc
-Disallow: /abs/*/graphics
-Disallow: /abs/*/metrics
-Disallow: /abs/*/exportcitation
-
-# MS Live
-# http://search.msn.com/msnbot.htm
-User-agent: msnbot
-
-Disallow: /v1/
-Disallow: /resources
-Disallow: /core
-Disallow: /tugboat
-Disallow: /link_gateway/
-Disallow: /search/
-Disallow: /execute-query/
-Disallow: /status
-Disallow: /cgi-bin/
-
-Allow: /help/
-Allow: /about/
-Allow: /blog/
-Allow: /abs/
-Allow: /full/
-
-Disallow: /abs/*/coreads
-Disallow: /abs/*/similar
-Disallow: /abs/*/toc
-Disallow: /abs/*/graphics
-Disallow: /abs/*/metrics
-Disallow: /abs/*/exportcitation
-
-# Yahoo
-# http://help.yahoo.com/help/us/ysearch/slurp
-User-agent: Slurp
-
-Disallow: /v1/
-Disallow: /resources
-Disallow: /core
-Disallow: /tugboat
-Disallow: /link_gateway/
-Disallow: /search/
-Disallow: /execute-query/
-Disallow: /status
-Disallow: /cgi-bin/
-
-Allow: /help/
-Allow: /about/
-Allow: /blog/
-Allow: /abs/
-Allow: /full/
-
-Disallow: /abs/*/coreads
-Disallow: /abs/*/similar
-Disallow: /abs/*/toc
-Disallow: /abs/*/graphics
-Disallow: /abs/*/metrics
-Disallow: /abs/*/exportcitation
-
-# Ask.com
-# http://about.ask.com/en/docs/about/webmasters.shtml
-User-agent: Teoma
-
-
-Disallow: /v1/
-Disallow: /resources
-Disallow: /core
-Disallow: /tugboat
-Disallow: /link_gateway/
-Disallow: /search/
-Disallow: /execute-query/
-Disallow: /status
-Disallow: /cgi-bin/
-Disallow: /full/
-
-Allow: /help/
-Allow: /about/
-Allow: /blog/
-Allow: /abs/
-
-Disallow: /abs/*/coreads
-Disallow: /abs/*/similar
-Disallow: /abs/*/toc
-Disallow: /abs/*/graphics
-Disallow: /abs/*/metrics
-Disallow: /abs/*/exportcitation
-
-# disallow harvesting from all other robots
 User-agent: *
-
 Disallow: /v1/
 Disallow: /resources
 Disallow: /core
 Disallow: /tugboat
 Disallow: /link_gateway/
+Allow: /link_gateway/*/ADS_PDF
 Disallow: /search/
 Disallow: /execute-query/
 Disallow: /status
-Disallow: /cgi-bin/
-Disallow: /abs/
-Disallow: /full/
 
 Allow: /help/
 Allow: /about/
 Allow: /blog/
+
+Allow: /abs/
+Disallow: /abs/*/citations
+Disallow: /abs/*/references
+Disallow: /abs/*/coreads
+Disallow: /abs/*/similar
+Disallow: /abs/*/toc
+Disallow: /abs/*/graphics
+Disallow: /abs/*/metrics
+Disallow: /abs/*/exportcitation
+
+User-agent: AI2Bot
+Disallow: /
+
+User-agent: Ai2Bot-Dolma
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Applebot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Brightbot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ChatGLM-Spider
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: Cotoyogi
+Disallow: /
+
+User-agent: Crawlspace
+Disallow: /
+
+User-agent: DeepSeekBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: ERNIEBot
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Factset_spyderbot
+Disallow: /
+
+User-agent: FriendlyCrawler
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: GoogleOther-Image
+Disallow: /
+
+User-agent: GoogleOther-Video
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Hunyuan
+Disallow: /
+
+User-agent: iaskspider
+Disallow: /
+
+User-agent: ICC-Crawler
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
+
+User-agent: ISSCyberRiskCrawler
+Disallow: /
+
+User-agent: Kangaroo Bot
+Disallow: /
+
+User-agent: KimiBot
+Disallow: /
+
+User-agent: laion-huggingface-processor
+Disallow: /
+
+User-agent: LAIONDownloader
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: MistralAI-Training
+Disallow: /
+
+User-agent: MoonshotBot
+Disallow: /
+
+User-agent: omgili
+Disallow: /
+
+User-agent: omgilibot
+Disallow: /
+
+User-agent: PanguBot
+Disallow: /
+
+User-agent: QwenBot
+Disallow: /
+
+User-agent: SBIntuitionsBot
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: SemrushBot-OCOB
+Disallow: /
+
+User-agent: SemrushBot-SWA
+Disallow: /
+
+User-agent: Sidetrade indexer bot
+Disallow: /
+
+User-agent: TikTokSpider
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: VelenPublicWebCrawler
+Disallow: /
+
+User-agent: Webzio-Extended
+Disallow: /
+
+User-agent: xAI-Grok
+Disallow: /
+
+User-agent: YandexAdditional
+Disallow: /
+
+User-agent: YandexAdditionalBot
+Disallow: /
+
+User-agent: YiBot
+Disallow: /
+
+User-agent: YouBot
+Disallow: /

@@ -60,12 +60,6 @@ SITEMAP_INDEX_MAX_RETRIES = 100
 
 # Site configurations for multi-site sitemap generation
 SITES = {
-    'ads': {
-        'name': 'ADS',
-        'base_url': 'https://ui.adsabs.harvard.edu',
-        'sitemap_url': 'https://ui.adsabs.harvard.edu/sitemap',
-        'abs_url_pattern': 'https://ui.adsabs.harvard.edu/abs/{bibcode}/abstract'
-    },
     'scix': {
         'name': 'SciX Explorer', 
         'base_url': 'https://scixplorer.org',
